@@ -3,7 +3,7 @@
 **Hereditary $\mathbf{1}^\perp$-Interlacing, Shifted Concave Peeling, and Non-Quasirandom Separation**
 
 **Author:** François Charroin (December 2026)  
-**Preprint:** [`paper.pdf`](paper.pdf) (18 pages; LaTeX source in [`paper/spectral_aks.tex`](paper/spectral_aks.tex) and [`paper/refs.bib`](paper/refs.bib))  
+**Preprint:** [`paper.pdf`](paper.pdf) (19 pages; LaTeX source in [`paper/spectral_aks.tex`](paper/spectral_aks.tex) and [`paper/refs.bib`](paper/refs.bib))  
 **MSC 2020:** 05C35, 05C50, 05C55, 05C80, 90C20
 
 ---
@@ -12,11 +12,13 @@
 
 A nonempty finite simple graph $H$ is **$(1+\varepsilon)$-nearly regular** if $\Delta(H) \le (1+\varepsilon)\delta(H)$. Write $f(G, 1+\varepsilon)$ for the largest order of a $(1+\varepsilon)$-nearly regular induced subgraph of $G$, $f^+(G, 1+\varepsilon)$ for the largest order with $\delta(G[R]) \ge 1$, and $f(n, 1+\varepsilon) := \min_{|V(G)|=n} f(G, 1+\varepsilon)$.
 
-- **Alon, Krivelevich, and Sudakov (2008)** proved $f(G, 1+\varepsilon) \ge 0.5\,p^{\frac{144\ln(6/\varepsilon)}{\varepsilon^2}} n$ (for combinatorial density $d(G) \ge p$) and $f(n, 1+\varepsilon) \ge n^{\frac{\varepsilon^2}{250\ln(1/\varepsilon)}}$.
+- **Alon, Krivelevich, and Sudakov (2008)** proved $f(G, 1+\varepsilon) \ge 0.5\,p^{\frac{144\ln(6/\varepsilon)}{\varepsilon^2}} n$ (for combinatorial density $d(G) \ge p$), $f(n, 1+\varepsilon) \ge n^{\frac{\varepsilon^2}{250\ln(1/\varepsilon)}}$, and the upper bound $f(n, c) \le 7cn/\ln n$ ($c \ge 2$).
+- **Companion Upper-Bound Manuscript — Charroin (2026)** simultaneously strengthened the upper bound for all $c \ge 1 + (\ln n)^{-1}$ to $f(n, c) \le (2 + o(1))\frac{\ln c}{\ln n} n$ via a universal rank-$1$ construction and analyzed the associated positive-degree graphon variational problem (including the bipartite geometric star $W_{\mathrm{bg}}$ and its clique-capped refinement $W_{\mathrm{bg}}^*$).
 - **Improved AKS — Charroin (2026)** eliminated the $\ln(1/\varepsilon)$ factor and established the sharp density-increment constant $27/4$, giving $f^+(G, 1+\varepsilon) > (1-\varepsilon)\,p^{\frac{27/4 + O(\varepsilon)}{\varepsilon^2}} n$ and $f(n, 1+\varepsilon) \ge n^{\frac{4}{27 + O(\varepsilon)}\varepsilon^2}$, while proving that conditionally negative-definite (CND) graphons force a quadratic $\Theta(\varepsilon^2)$ barrier for every constant-fraction ($\alpha = \Omega(1)$) extraction from a one-sided density cap.
-- **Erdős Problem #82 ($c = 1$):** In December 2026, **Howe, Huffman, Kohlmeyer, and Kruer** completed a Lean 4 kernel-verified proof of the qualitative limit $f(n, 1)/\log n \to \infty$ on `conjectures.io`; quantitative lower bounds for $f(n, 1)$ remain open.
+- **Erdős Problem #82 ($c = 1$):** On December 12, 2026, **Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer** had a Lean 4 kernel-verified proof (`Erdos82.erdos_82`) of the qualitative limit $f(n, 1)/\log n \to \infty$ accepted on `conjectures.io`; their certified theorem is strictly qualitative with no explicit quantitative rate, leaving quantitative lower bounds for $f(n, 1)$ (and constant-spread additive relaxations $f_{\mathrm{add}}(n, K)$) open. On the upper-bound side, Dyson and McKay (2026) proved $f(n, 1) \le (\sqrt{2e} + o(1))n^{1/2}$ (with Levy (2026) conjecturing a matching $(\sqrt{2e}-o(1))n^{1/2}$ lower bound in the type-based model and proving $n^{1/2-\varepsilon}$ conditionally), Dyson (2026) sharpened small-order Ramsey bounds ($N_{\ge 6} \le 29$, $N_6 \le 52$), and Ramos, Hulak, and de Queiroz (2026) developed modular pair-trace absorption certificates.
+- **Orthogonality to bounded VC-dimension / bounded total rank:** Sun, Wang, and Zeng (2026) established a single-exponential Erdős–Hajnal bound $\max\{\omega(G), \alpha(G)\} \ge n^{(Cd)^{-d}}$ for graphs of VC-dimension at most $d$ (covering semialgebraic, bounded total adjacency-rank, and bounded sign-rank classes). By contrast, our strictly **one-sided** centered spectral cap $\lambda_{\max}(P_n A P_n) \le \Lambda$ ($\Lambda \le n^{1-\beta}$) permits $\lambda_{\min}(P_n A P_n) = -\Theta(n)$, unbounded negative rank (total adjacency rank $\Theta(n)$), unbounded VC-dimension $\Omega(\log n)$, $\max\{\omega(G), \alpha(G)\} = O(\log n)$, cut discrepancy $\Omega(n^2)$, and $4$-cycle excess $\Omega(n^4)$.
 
-This paper **breaks the $\varepsilon^2$ barrier to $\varepsilon / \ln(1/\varepsilon)$** on finite simple $0/1$ graphs under a strictly **one-sided** centered spectral cap $\lambda_{\max}(P_n A P_n) \le \Lambda$, where $P_n := I_n - \frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top$. No restriction is placed on negative eigenvalues $\lambda_{\min}(P_n A P_n)$, regularity, cut discrepancy, or $4$-cycle counts.
+This paper **breaks the $\varepsilon^2$ barrier to $\varepsilon / \ln(1/\varepsilon)$** on finite simple $0/1$ graphs under $\lambda_{\max}(P_n A P_n) \le \Lambda$, where $P_n := I_n - \frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top$. In addition, Remark 4.1 gives a two-line proof that every non-increasing 1D min-index graphon $W_q(x, y) = q(\min(x, y))$ (including $W_{a(p)}$) is $100\%$ CND ($P W_q P \preceq 0$) and sits directly inside Theorem 1 (whereas rank-$1$ geometric hosts $G(n, w_i w_j)$ and $W_{\mathrm{bg}}/W_{\mathrm{bg}}^*$ have $\lambda_{\max}(P_n A P_n) = \Theta(n)$), and Remark 5.1 records the shrinking-$\varepsilon$ additive-spread corollary ($m_R = \tilde{\Omega}(n^{1-\beta/2})$ with spread $O(\frac{\ln\ln n}{\beta\ln n} m_R)$ and $f_{\mathrm{add}}(G, O(\sqrt{m\ln m})) = \tilde{\Omega}((\ln n)^2)$) alongside the matching $G_{\mathrm{DM}} / \overline{G}_{\mathrm{lin}}$ ceiling ($O(\sqrt{(K+1)n})$, $O(n^{2/3})$ at $\sqrt{m}$).
 
 | $\varepsilon$ | Theorem 1(a) $C_{\mathrm{sp}}(\varepsilon)$ | Analytic UB $\frac{44\ln(17/\sqrt{\varepsilon})}{\varepsilon}$ | Improved AKS (2026) | AKS (2008) | Gain vs. Improved AKS | Gain vs. AKS (2008) |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -140,7 +142,7 @@ cd paper && pdflatex spectral_aks && bibtex spectral_aks && pdflatex spectral_ak
 
 ```text
 .
-├── paper.pdf                          # Compiled preprint (18 pages)
+├── paper.pdf                          # Compiled preprint (19 pages)
 ├── paper/
 │   ├── spectral_aks.tex               # LaTeX manuscript source
 │   └── refs.bib                       # BibTeX bibliography
